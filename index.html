@@ -1,298 +1,492 @@
-cat > index.html <<'EOF'
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Website</title>
-	
-	<!-- Meta Pixel Code -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '2123454471883726');
-fbq('track', 'PageView');
-</script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=2123454471883726&ev=PageView&noscript=1"
-/></noscript>
-<!-- End Meta Pixel Code -->
-    
-      <style>
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
-
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-}
-
-body{
-font-family:'Poppins',sans-serif;
-}
-
-.telegram-wrapper{
-    background: linear-gradient(135deg, #0f172a, #1e3a8a);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-}
-
-.telegram-card{
-    width: 90%;
-    max-width: 380px;
-    background: rgba(255, 255, 255, 0.05);
-    backdrop-filter: blur(15px);
-    border-radius: 20px;
-    padding: 25px;
-    text-align: center;
-    color: white;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
-}
-
-
-
-.profile-img{
-      width: 80px;
-    height: 80px;
-    border-radius: 50%;
-    border: 3px solid #38bdf8;
-    margin-bottom: 15px;
-}
-
-.title{
-font-size: 22px;
-    font-weight: 700;
-    margin-bottom: 15px;
-}
-
-.join-btn{
-display: block;
-    width: 100%;
-    padding: 14px;
-    margin: 15px 0;
-    border-radius: 50px;
-    font-size: 16px;
-    font-weight: 600;
-    text-decoration: none;
-    background: linear-gradient(135deg, #38bdf8, #4ade80);
-    color: #000;
-    transition: 0.3s;
-}
-
-.join-btn:hover{
-transform: scale(1.05);
-    box-shadow: 0 0 15px #4ade80;
-
-}
-
-.features{
-      text-align: left;
-    margin-top: 10px;
-    font-size: 14px;
-    line-height: 1.8;
-}
-
-.features span{
-    display: block;
-}
-
-
-.disclaimer{
-    margin-top: 15px;
-    font-size: 11px;
-    opacity: 0.7;
-}
-
-.bottom-ad{
-margin-top: 15px;
-    font-size: 12px;
-    padding: 8px;
-    border-radius: 10px;
-    background: linear-gradient(135deg, #4f46e5, #9333ea, #ec4899);
-    box-shadow: 0 0 10px rgba(236, 72, 153, 0.5);
-    animation: glow 2s infinite alternate;
-}
-
-.bottom-ad span{
-color:#89fff2;
-}
-
-@keyframes pulse{
-0%{transform:scale(1);}
-50%{transform:scale(1.06);}
-100%{transform:scale(1);}
-}
-
-@keyframes blink{
-0%{opacity:1;}
-50%{opacity:0.92;}
-100%{opacity:1;}
-}
-
-@keyframes fadeIn{
-from{
-opacity:0;
-transform:translateY(30px);
-}
-to{
-opacity:1;
-transform:translateY(0);
-}
-}
-
-@media(max-width:480px){
-
-.telegram-card{
-padding:30px 18px;
-border-radius:28px;
-}
-
-.title{
-font-size:36px;
-}
-
-.join-btn{
-font-size:18px;
-padding:18px 10px;
-}
-
-.features p{
-font-size:16px;
-}
-
-.bottom-ad{
-font-size:16px;
-}
-
-.profile-img{
-width:95px;
-height:95px;
-}
-
-}
-</style>
-</head>
-
-
-<body>
-  
-<div class="telegram-wrapper">
-
-<div class="telegram-card">
-
-<img src="https://i.ibb.co/Wp2sPHNv/P1-Hkd-Xz-YGBep5-LG1-TYFKy-QG5f-Hmd5-Znf-Rj-Gnns7vbp-Kjd-NRn-Ae22-YZHNox-E05p-I6-JKa-Ew0871y-Bjjb-Fsf-Kips.jpg" class="profile-img">
-
-<h1 class="title">
-DEEPAK WADHWA
-</h1>
-
-<!-- <a href="https://t.me/+y2muqSiFjYA1MDI1"
-   class="join-btn subscribe-btn"
-   target="_blank"
-   rel="noopener noreferrer">
-    JOIN FREE TELEGRAM CHANNEL
-</a> -->
-
-<div class="features">
-<span>📊 NIFTY • BANKNIFTY • SENSEX</span>
-<span>✅ Daily Calls Available</span>
-<span>⭐ High Accuracy Strategy</span>
-<span>🎯 Expert Analysis</span>
-</div>
-
-<a href="https://t.me/+Qv_FQLaHz31iMzE1"
-   class="join-btn subscribe-btn"
-   target="_blank"
-   rel="noopener noreferrer">
-    JOIN FREE TELEGRAM CHANNEL
-</a>
-
-<div class="disclaimer">
-Disclaimer: This is for educational purposes only.
-We are not SEBI registered.
-</div>
-
-<div class="bottom-ad">
-        created by Kanika Verma AdAgency
-</div>
-
-</div>
-</div>
-	
-<script>
-document.querySelectorAll('.subscribe-btn').forEach(function(button) {
-
-    button.addEventListener('click', function() {
-
-        const eventId =
-            'subscribe_' +
-            Date.now() +
-            '_' +
-            Math.random().toString(36).substring(2, 10);
-
-        // Get Meta browser cookie (_fbp)
-        function getCookie(name) {
-            const match = document.cookie.match(
-                new RegExp('(^| )' + name + '=([^;]+)')
-            );
-
-            return match ? match[2] : null;
+<!doctype html>
+<html lang="hi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Facebook Ads, website development, ecommerce setup aur business growth services. Apne business ko online grow karein."
+    />
+    <title>Growora Digital | Grow Your Business Online</title>
+    <style>
+      :root {
+        --bg: #080d1b;
+        --panel: #111a2e;
+        --text: #f7f9ff;
+        --muted: #aab5ce;
+        --blue: #5b8cff;
+        --cyan: #52e0d2;
+        --line: #24314b;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        font-family:
+          Inter,
+          system-ui,
+          -apple-system,
+          Segoe UI,
+          Roboto,
+          Arial,
+          sans-serif;
+        background:
+          radial-gradient(circle at 80% 0, #15274b 0, transparent 35%),
+          var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      .wrap {
+        width: min(1120px, 92%);
+        margin: auto;
+      }
+      header {
+        padding: 22px 0;
+        border-bottom: 1px solid #ffffff12;
+      }
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+      .brand {
+        font-weight: 850;
+        font-size: 1.25rem;
+        letter-spacing: -0.5px;
+      }
+      .brand span {
+        color: var(--cyan);
+      }
+      .navlinks {
+        display: flex;
+        gap: 24px;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+      .navlinks a:hover {
+        color: white;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 13px 20px;
+        border-radius: 12px;
+        font-weight: 750;
+        background: linear-gradient(120deg, var(--blue), #8067ff);
+        box-shadow: 0 10px 30px #5b8cff30;
+        transition: 0.2s;
+      }
+      .btn:hover {
+        transform: translateY(-2px);
+      }
+      .btn.secondary {
+        background: #18243b;
+        border: 1px solid var(--line);
+        box-shadow: none;
+      }
+      .hero {
+        padding: 86px 0 72px;
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 48px;
+        align-items: center;
+      }
+      .eyebrow {
+        display: inline-block;
+        padding: 7px 12px;
+        border: 1px solid #52e0d244;
+        border-radius: 99px;
+        color: var(--cyan);
+        font-size: 0.83rem;
+        font-weight: 700;
+      }
+      h1 {
+        font-size: clamp(2.5rem, 5vw, 4.5rem);
+        line-height: 1.08;
+        letter-spacing: -2px;
+        margin: 20px 0;
+      }
+      h1 .gradient {
+        background: linear-gradient(90deg, var(--cyan), #7ea3ff);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .lead {
+        font-size: 1.12rem;
+        color: var(--muted);
+        max-width: 620px;
+      }
+      .actions {
+        display: flex;
+        gap: 13px;
+        flex-wrap: wrap;
+        margin: 28px 0;
+      }
+      .note {
+        color: #8593af;
+        font-size: 0.87rem;
+      }
+      .hero-card {
+        padding: 28px;
+        border: 1px solid #31415f;
+        border-radius: 24px;
+        background: linear-gradient(145deg, #172541, #0d1526);
+        box-shadow: 0 25px 70px #0005;
+      }
+      .card-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+      .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--cyan);
+        box-shadow: 0 0 16px var(--cyan);
+      }
+      .metric {
+        font-size: 2.4rem;
+        font-weight: 850;
+        margin: 24px 0 4px;
+      }
+      .bars {
+        height: 100px;
+        display: flex;
+        align-items: end;
+        gap: 9px;
+        margin: 20px 0;
+      }
+      .bars i {
+        display: block;
+        flex: 1;
+        border-radius: 7px 7px 2px 2px;
+        background: linear-gradient(var(--cyan), var(--blue));
+        opacity: 0.85;
+      }
+      section {
+        padding: 70px 0;
+      }
+      .section-head {
+        max-width: 700px;
+        margin-bottom: 32px;
+      }
+      .section-head h2 {
+        font-size: clamp(1.8rem, 3.3vw, 2.8rem);
+        line-height: 1.2;
+        margin: 12px 0;
+      }
+      .section-head p {
+        color: var(--muted);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+      .service {
+        padding: 25px;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+      }
+      .icon {
+        font-size: 1.7rem;
+      }
+      .service h3 {
+        margin: 12px 0 7px;
+      }
+      .service p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+      .step {
+        border-top: 1px solid var(--line);
+        padding: 20px 5px;
+      }
+      .step b {
+        color: var(--cyan);
+        font-size: 0.85rem;
+      }
+      .step h3 {
+        margin: 8px 0;
+      }
+      .step p {
+        color: var(--muted);
+        margin: 0;
+      }
+      .cta {
+        padding: 42px;
+        border-radius: 24px;
+        border: 1px solid #365078;
+        background: linear-gradient(120deg, #142747, #1b2140);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 25px;
+      }
+      .cta h2 {
+        font-size: 2rem;
+        line-height: 1.2;
+        margin: 0 0 10px;
+      }
+      .cta p {
+        color: var(--muted);
+        margin: 0;
+      }
+      footer {
+        padding: 28px 0;
+        border-top: 1px solid #ffffff12;
+        color: #8491aa;
+        font-size: 0.9rem;
+      }
+      .footer {
+        display: flex;
+        justify-content: space-between;
+        gap: 15px;
+        flex-wrap: wrap;
+      }
+      @media (max-width: 800px) {
+        .hero {
+          grid-template-columns: 1fr;
+          padding: 58px 0;
         }
-
-        const fbp = getCookie('_fbp');
-
-        // Get Facebook click ID (fbclid)
-        const urlParams = new URLSearchParams(window.location.search);
-        const fbclid = urlParams.get('fbclid');
-
-        // Create fbc from fbclid
-        let fbc = null;
-
-        if (fbclid) {
-            fbc = 'fb.1.' + Date.now() + '.' + fbclid;
+        .grid,
+        .steps {
+          grid-template-columns: 1fr;
         }
-
-
-        // Server-side CAPI
-        fetch('/api/meta-event', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({
-                event_id: eventId,
-                event_source_url: window.location.href,
-                fbp: fbp,
-                fbc: fbc
-            })
-        })
-        .then(function(response) {
-            return response.json();
-        })
-        .then(function(data) {
-            console.log('CAPI response:', data);
-        })
-        .catch(function(error) {
-            console.error('CAPI error:', error);
-        });
-		
-        // Browser Pixel
-        fbq('track', 'Subscribe', {}, {
-            eventID: eventId
-        });
-
-    });
-
-});
-</script>
-	
-</body>
+        .navlinks {
+          display: none;
+        }
+        .cta {
+          padding: 28px;
+          align-items: flex-start;
+          flex-direction: column;
+        }
+        section {
+          padding: 52px 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap nav">
+        <a class="brand" href="#">GROWORA<span> DIGITAL</span></a>
+        <nav class="navlinks">
+          <a href="#services">Services</a><a href="#process">How it works</a
+          ><a href="#about">About</a>
+        </nav>
+        <a class="btn" href="#join">Join our Telegram ↗</a>
+      </div>
+    </header>
+    <main>
+      <div class="wrap hero">
+        <div>
+          <span class="eyebrow">DIGITAL GROWTH PARTNER</span>
+          <h1>
+            Apne business ko<br /><span class="gradient">online grow</span>
+            karein.
+          </h1>
+          <p class="lead">
+            Facebook Ads, professional websites, ecommerce setup aur practical
+            business guidance — aapke business ko digital duniya mein aage
+            badhane ke liye ek hi jagah.
+          </p>
+          <div class="actions">
+            <a class="btn" href="#join">Free updates & tips paayein ↗</a
+            ><a class="btn secondary" href="#services">Services dekhein</a>
+          </div>
+          <p class="note">
+            Smart strategy. Better online presence. Business growth ke liye
+            practical support.
+          </p>
+        </div>
+        <div class="hero-card">
+          <div class="card-top">
+            <span>Digital growth dashboard</span><span class="dot"></span>
+          </div>
+          <div class="metric">Your next step: online</div>
+          <div style="color: var(--muted)">Ads • Website • Ecommerce</div>
+          <div class="bars">
+            <i style="height: 28%"></i><i style="height: 43%"></i
+            ><i style="height: 37%"></i><i style="height: 62%"></i
+            ><i style="height: 55%"></i><i style="height: 82%"></i
+            ><i style="height: 96%"></i>
+          </div>
+          <div
+            style="
+              border-top: 1px solid var(--line);
+              padding-top: 15px;
+              color: var(--muted);
+              font-size: 0.9rem;
+            "
+          >
+            A clear digital plan can help your business reach more customers.
+          </div>
+        </div>
+      </div>
+      <section id="services">
+        <div class="wrap">
+          <div class="section-head">
+            <span class="eyebrow">WHAT WE DO</span>
+            <h2>Business ke liye complete digital solutions</h2>
+            <p>
+              Apni need ke hisaab se service choose karein — ya complete online
+              growth setup ke liye baat karein.
+            </p>
+          </div>
+          <div class="grid">
+            <article class="service">
+              <div class="icon">🎯</div>
+              <h3>Facebook & Instagram Ads</h3>
+              <p>
+                Campaign planning, audience targeting aur ad creative guidance,
+                taaki aap apne ideal customers tak pahunch sakein.
+              </p>
+            </article>
+            <article class="service">
+              <div class="icon">🌐</div>
+              <h3>Website Development</h3>
+              <p>
+                Modern, mobile-friendly business websites jo aapki services ko
+                clearly present karein aur visitors ko enquiries ke liye guide
+                karein.
+              </p>
+            </article>
+            <article class="service">
+              <div class="icon">🛍️</div>
+              <h3>Ecommerce Setup</h3>
+              <p>
+                Online store planning, product pages aur customer-friendly
+                shopping experience setup karne mein help.
+              </p>
+            </article>
+            <article class="service">
+              <div class="icon">📈</div>
+              <h3>Business Growth Guidance</h3>
+              <p>
+                Online presence, lead generation aur customer journey ko improve
+                karne ke liye practical ideas.
+              </p>
+            </article>
+            <article class="service">
+              <div class="icon">🧩</div>
+              <h3>Digital Strategy</h3>
+              <p>
+                Aapke goals aur budget ke hisaab se digital marketing aur
+                website ka clear action plan.
+              </p>
+            </article>
+            <article class="service">
+              <div class="icon">🤝</div>
+              <h3>Personal Support</h3>
+              <p>
+                Apne business ke questions, new ideas aur digital setup ke next
+                steps par guidance paayein.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section id="process">
+        <div class="wrap">
+          <div class="section-head">
+            <span class="eyebrow">SIMPLE PROCESS</span>
+            <h2>Shuru karna aasaan hai</h2>
+            <p>Apne business ke digital journey ka next step samjhein.</p>
+          </div>
+          <div class="steps">
+            <div class="step">
+              <b>01 / CONNECT</b>
+              <h3>Telegram community join karein</h3>
+              <p>
+                Updates, useful tips aur digital business resources paayein.
+              </p>
+            </div>
+            <div class="step">
+              <b>02 / DISCOVER</b>
+              <h3>Apni requirement samjhein</h3>
+              <p>
+                Ads, website, ecommerce ya business guidance — apna goal
+                identify karein.
+              </p>
+            </div>
+            <div class="step">
+              <b>03 / GROW</b>
+              <h3>Action plan banayein</h3>
+              <p>
+                Apne business ke liye practical next steps aur support par baat
+                karein.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="about">
+        <div class="wrap">
+          <div class="cta">
+            <div>
+              <h2>Apne business ka digital next step jaaniye.</h2>
+              <p>
+                Telegram par join karein aur useful updates, tips aur service
+                information paayein.
+              </p>
+            </div>
+            <a class="btn" href="#join">Telegram join karein ↗</a>
+          </div>
+        </div>
+      </section>
+      <section id="join">
+        <div class="wrap">
+          <div class="section-head">
+            <span class="eyebrow">JOIN THE COMMUNITY</span>
+            <h2>Digital growth ki journey yahin se shuru karein.</h2>
+            <p>
+              Telegram channel join karke updates aur business resources
+              paayein.
+            </p>
+          </div>
+          <!-- IMPORTANT: Demo link: https://t.me/AmitGrowthAgencyDemo — publish karne se pehle apna actual channel link verify/replace kar lena. -->
+          <a
+            class="btn"
+            href="https://t.me/+p4wpD6mkRP0yZWM1"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Join Telegram Channel ↗</a
+          >
+          <!-- <p class="note" style="margin-top: 14px">
+            Demo Telegram link laga hai: https://t.me/AmitGrowthAgencyDemo.
+            Publish karne se pehle ise apne actual channel link se replace kar
+            lena.
+          </p> -->
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap footer">
+        <span>© 2026 Growora Digital. All rights reserved.</span
+        ><span>Facebook Ads • Websites • Ecommerce • Business Growth</span>
+      </div>
+    </footer>
+  </body>
 </html>
