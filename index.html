@@ -488,5 +488,69 @@
         ><span>Facebook Ads • Websites • Ecommerce • Business Growth</span>
       </div>
     </footer>
+
+  <!-- Meta Pixel: replace YOUR_META_PIXEL_ID with your real Pixel/Dataset ID. -->
+  <script>
+    (function () {
+      const META_PIXEL_ID = "YOUR_META_PIXEL_ID";
+      const pixelReady = /^\d+$/.test(META_PIXEL_ID);
+      if (!pixelReady) {
+        console.info("Meta Pixel is waiting for your real Pixel ID.");
+        return;
+      }
+
+      !(function (f, b, e, v, n, t, s) {
+        if (f.fbq) return;
+        n = f.fbq = function () {
+          n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
+        };
+        if (!f._fbq) f._fbq = n;
+        n.push = n;
+        n.loaded = true;
+        n.version = "2.0";
+        n.queue = [];
+        t = b.createElement(e);
+        t.async = true;
+        t.src = v;
+        s = b.getElementsByTagName(e)[0];
+        s.parentNode.insertBefore(t, s);
+      })(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
+
+      window.fbq("init", META_PIXEL_ID);
+
+      function sendMetaEvent(eventName, eventId) {
+        const eventSourceUrl = window.location.href;
+        const payload = {
+          event_name: eventName,
+          event_id: eventId,
+          event_source_url: eventSourceUrl,
+          fbp: (document.cookie.match(/(?:^|; )_fbp=([^;]+)/) || [])[1] || null,
+          fbc: (document.cookie.match(/(?:^|; )_fbc=([^;]+)/) || [])[1] || null
+        };
+
+        fetch("/api/meta-event", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+          keepalive: true
+        }).catch(function (error) {
+          console.warn("Meta CAPI request could not be sent:", error);
+        });
+      }
+
+      const pageViewEventId = "pv_" + (window.crypto && crypto.randomUUID ? crypto.randomUUID() : Date.now() + "_" + Math.random().toString(16).slice(2));
+      window.fbq("track", "PageView", {}, { eventID: pageViewEventId });
+      sendMetaEvent("PageView", pageViewEventId);
+
+      // Count an actual outbound Telegram-channel click as a Lead.
+      document.addEventListener("click", function (event) {
+        const link = event.target.closest && event.target.closest('a[href*="t.me/"]');
+        if (!link) return;
+        const eventId = "lead_" + (window.crypto && crypto.randomUUID ? crypto.randomUUID() : Date.now() + "_" + Math.random().toString(16).slice(2));
+        window.fbq("track", "Lead", {}, { eventID: eventId });
+        sendMetaEvent("Lead", eventId);
+      }, true);
+    })();
+  </script>
   </body>
 </html>
