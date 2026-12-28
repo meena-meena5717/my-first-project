@@ -2,14 +2,24 @@
 // Set META_PIXEL_ID and META_ACCESS_TOKEN in Vercel Project Settings > Environment Variables.
 
 module.exports = async function handler(req, res) {
-  if (req.method !== "POST") {
-    res.setHeader("Allow", "POST");
-    return res.status(405).json({ error: "Method not allowed" });
-  }
-
   const pixelId = process.env.META_PIXEL_ID;
   const accessToken = process.env.META_ACCESS_TOKEN;
   const apiVersion = process.env.META_API_VERSION || "v27.0";
+
+  // The Pixel ID is public and can be returned to initialize browser Pixel.
+  // The Conversions API access token is never returned to the browser.
+  if (req.method === "GET") {
+    if (!pixelId) {
+      return res.status(503).json({ error: "Meta Pixel ID is not configured on the server" });
+    }
+    res.setHeader("Cache-Control", "no-store");
+    return res.status(200).json({ pixel_id: pixelId });
+  }
+
+  if (req.method !== "POST") {
+    res.setHeader("Allow", "GET, POST");
+    return res.status(405).json({ error: "Method not allowed" });
+  }
 
   if (!pixelId || !accessToken) {
     return res.status(503).json({ error: "Meta CAPI is not configured on the server" });
@@ -23,7 +33,7 @@ module.exports = async function handler(req, res) {
     return res.status(400).json({ error: "Invalid JSON body" });
   }
 
-  const allowedEvents = new Set(["PageView", "Lead"]);
+  const allowedEvents = new Set(["PageView", "Subscribe"]);
   const eventName = body.event_name;
   const eventId = body.event_id;
   if (!allowedEvents.has(eventName) || typeof eventId !== "string" || eventId.length > 200) {
