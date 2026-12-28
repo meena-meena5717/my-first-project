@@ -489,41 +489,24 @@
       </div>
     </footer>
 
-  <!-- Meta Pixel: replace YOUR_META_PIXEL_ID with your real Pixel/Dataset ID. -->
+  <!-- Meta Pixel + Conversions API: Pixel ID and token are configured in Vercel. -->
   <script>
     (function () {
-      const META_PIXEL_ID = "1703271114573188";
-      const pixelReady = /^\d+$/.test(META_PIXEL_ID);
-      if (!pixelReady) {
-        console.info("Meta Pixel is waiting for your real Pixel ID.");
-        return;
+      let pixelReady = false;
+      const pendingBrowserEvents = [];
+
+      function makeEventId(prefix) {
+        const unique = window.crypto && crypto.randomUUID
+          ? crypto.randomUUID()
+          : Date.now() + "_" + Math.random().toString(16).slice(2);
+        return prefix + "_" + unique;
       }
 
-      !(function (f, b, e, v, n, t, s) {
-        if (f.fbq) return;
-        n = f.fbq = function () {
-          n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
-        };
-        if (!f._fbq) f._fbq = n;
-        n.push = n;
-        n.loaded = true;
-        n.version = "2.0";
-        n.queue = [];
-        t = b.createElement(e);
-        t.async = true;
-        t.src = v;
-        s = b.getElementsByTagName(e)[0];
-        s.parentNode.insertBefore(t, s);
-      })(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
-
-      window.fbq("init", META_PIXEL_ID);
-
-      function sendMetaEvent(eventName, eventId) {
-        const eventSourceUrl = window.location.href;
+      function sendCapiEvent(eventName, eventId) {
         const payload = {
           event_name: eventName,
           event_id: eventId,
-          event_source_url: eventSourceUrl,
+          event_source_url: window.location.href,
           fbp: (document.cookie.match(/(?:^|; )_fbp=([^;]+)/) || [])[1] || null,
           fbc: (document.cookie.match(/(?:^|; )_fbc=([^;]+)/) || [])[1] || null
         };
@@ -538,18 +521,69 @@
         });
       }
 
-      const pageViewEventId = "pv_" + (window.crypto && crypto.randomUUID ? crypto.randomUUID() : Date.now() + "_" + Math.random().toString(16).slice(2));
-      window.fbq("track", "PageView", {}, { eventID: pageViewEventId });
-      sendMetaEvent("PageView", pageViewEventId);
+      function trackEvent(eventName, prefix) {
+        const eventId = makeEventId(prefix);
+        // Send to CAPI immediately; the server keeps the access token private.
+        sendCapiEvent(eventName, eventId);
 
-      // Count an actual outbound Telegram-channel click as a Lead.
+        // If Pixel configuration is still loading, queue the matching browser event.
+        if (pixelReady && window.fbq) {
+          window.fbq("track", eventName, {}, { eventID: eventId });
+        } else {
+          pendingBrowserEvents.push({ eventName: eventName, eventId: eventId });
+        }
+      }
+
+      // A Telegram outbound click records Subscribe intent, not verified channel membership.
       document.addEventListener("click", function (event) {
         const link = event.target.closest && event.target.closest('a[href*="t.me/"]');
         if (!link) return;
-        const eventId = "lead_" + (window.crypto && crypto.randomUUID ? crypto.randomUUID() : Date.now() + "_" + Math.random().toString(16).slice(2));
-        window.fbq("track", "Lead", {}, { eventID: eventId });
-        sendMetaEvent("Lead", eventId);
+        trackEvent("Subscribe", "subscribe");
       }, true);
+
+      // Read the public Pixel ID from the Vercel environment via the serverless route.
+      // META_ACCESS_TOKEN is never sent to the browser.
+      fetch("/api/meta-event", { method: "GET", cache: "no-store" })
+        .then(function (response) {
+          if (!response.ok) throw new Error("Meta Pixel configuration is unavailable");
+          return response.json();
+        })
+        .then(function (config) {
+          const pixelId = String(config.pixel_id || "");
+          if (!/^\d+$/.test(pixelId)) throw new Error("Invalid Meta Pixel ID configuration");
+
+          !(function (f, b, e, v, n, t, s) {
+            if (f.fbq) return;
+            n = f.fbq = function () {
+              n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
+            };
+            if (!f._fbq) f._fbq = n;
+            n.push = n;
+            n.loaded = true;
+            n.version = "2.0";
+            n.queue = [];
+            t = b.createElement(e);
+            t.async = true;
+            t.src = v;
+            s = b.getElementsByTagName(e)[0];
+            s.parentNode.insertBefore(t, s);
+          })(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
+
+          window.fbq("init", pixelId);
+          pixelReady = true;
+
+          const pageViewEventId = makeEventId("pageview");
+          window.fbq("track", "PageView", {}, { eventID: pageViewEventId });
+          sendCapiEvent("PageView", pageViewEventId);
+
+          pendingBrowserEvents.forEach(function (queuedEvent) {
+            window.fbq("track", queuedEvent.eventName, {}, { eventID: queuedEvent.eventId });
+          });
+          pendingBrowserEvents.length = 0;
+        })
+        .catch(function (error) {
+          console.warn("Meta Pixel could not be initialized:", error);
+        });
     })();
   </script>
   </body>
